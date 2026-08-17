@@ -10,41 +10,50 @@ A secure, interactive Python tool for quickly generating passwords with custom s
 - Easy to use via double-click or command line
 
 ## Requirements
-- Python 3.7 or newer
-- Packages: `requests` (argparse is included in Python 3.2+)
+- Python 3.10 or newer (Python 3.13 is also supported)
+- Python package: `requests`
+- Internet access is only required for the optional HIBP check
 
-## Install dependencies
+No browser, ExifTool, Docker, or other external program is required.
 
-Install the required package with:
+## Installation
 
+### Windows PowerShell
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
-pip install requests
+
+### Linux and macOS
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
 ## Usage
 
-1. Start the script by double-clicking or in the terminal:
+Start the script from the activated virtual environment:
 
-```
+```powershell
 python passwort_generator.py
 ```
 
-2. Follow the menu instructions and select your options.
+Follow the interactive menu, or pass command-line options directly. For example:
 
-3. The generated passwords will be displayed and can be copied easily.
-
-
-## Installing all requirements from requirements.txt
-
-If you want to install all dependencies at once, run:
-
-```
-pip install -r requirements.txt
+```powershell
+python passwort_generator.py --length 20 --count 3 --check-pwned
 ```
 
 ---
 
 ## Notes
 - HIBP check requires an internet connection.
+- HIBP receives only the first five characters of each password's SHA-1 hash (k-anonymity), not the password itself.
 - Passwords are not saved.
 - The script works on Windows, Linux, and macOS.

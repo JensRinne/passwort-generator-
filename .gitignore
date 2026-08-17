@@ -52,8 +52,14 @@ coverage.xml
 .mypy_cache/
 .dmypy.json
 
+# Ruff
+.ruff_cache/
+
 # VS Code
 .vscode/
+
+# JetBrains IDEs
+.idea/
 
 # Mac
 .DS_Store
@@ -67,7 +73,9 @@ Desktop.ini
 .env.*
 
 # virtualenv
+.venv/
 venv/
+env/
 ENV/
 
 # pyright
